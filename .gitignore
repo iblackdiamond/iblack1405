@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+/upload/
+*.PUP
+*.dec
+*.sprx
+*.bin
+*.img
+*.self
