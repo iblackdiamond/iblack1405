@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iBlack WebKit · Αρχική</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1c;color:#f5f8ff;font:22px Arial,sans-serif;background:radial-gradient(ellipse at 85% 0,#173557,transparent 58%),#080e1c}
+main{width:84%;max-width:1120px;margin:auto;padding:6vh 0;min-height:100vh}
+header{font-weight:bold;font-size:26px;line-height:42px}
+mark{display:inline-block;width:25px;height:25px;background:#67e7d4;transform:rotate(45deg);border:6px double #0c2532;margin:0 16px 0 6px}
+small{float:right;color:#9eb8d4;font-size:15px;letter-spacing:3px}
+h1{font-size:52px;margin:9vh 0 26px;letter-spacing:-1px}
+form,nav{display:-webkit-flex;display:flex}
+input,button,a{font:inherit;border:2px solid #354763;color:inherit;border-radius:14px;background:#132037;outline:none}
+input{width:60%;flex:1;-webkit-flex:1;min-width:0;padding:20px}
+button{background:#68e4d2;color:#041827;font-weight:bold;padding:16px 30px;margin-left:14px;cursor:pointer}
+nav{margin:32px -8px 0}
+a{flex:1;-webkit-flex:1;display:block;padding:23px;margin:8px;text-decoration:none}
+b{display:block;color:#78e8d8;margin-bottom:26px;font-size:30px}
+a:hover,a:focus,input:focus,button:focus,button:hover{border-color:white;box-shadow:0 0 0 4px #3983dd}
+p{font-size:18px;color:#b1c6df;line-height:1.55;margin-top:30px}
+@media(max-width:850px){nav{flex-wrap:wrap;-webkit-flex-wrap:wrap}a{flex:1 0 40%;-webkit-flex:1 0 40%}h1{font-size:36px;margin-top:38px}body{font-size:18px}button{padding:10px}small{display:none}b{margin-bottom:10px}}
+@media(max-width:540px){form,nav{display:block}input,button{width:100%;margin:6px 0}main{width:90%}}
+</style>
+</head>
+<body>
+<main>
+<header><small>WEB / 01</small><mark></mark>iBlack WebKit</header>
+<h1>Πού θέλεις να πας;</h1>
+<form action="https://duckduckgo.com/" method="get">
+<input name="q" type="search" aria-label="Αναζήτηση στο DuckDuckGo" placeholder="Αναζήτηση στο DuckDuckGo" required>
+<button type="submit">Αναζήτηση</button>
+</form>
+<nav aria-label="Συντομεύσεις">
+<a href="https://el.wikipedia.org/"><b>W</b>Βικιπαίδεια</a>
+<a href="https://www.google.gr/"><b>G</b>Google</a>
+<a href="https://www.playstation.com/el-gr/"><b>PS</b>PlayStation</a>
+<a href="https://github.com/iblackdiamond/iblack1405"><b>&lt;/&gt;</b>GitHub</a>
+</nav>
+<p>Με τα βέλη επιλέγεις σύνδεσμο. Με το ✕ τον ανοίγεις.</p>
+</main>
+<script>
+(function(){
+ var items=document.querySelectorAll('input,button,a');
+ document.addEventListener('keydown',function(e){
+  var k=e.keyCode,i=0,next;
+  if(k<37||k>40||e.altKey||e.ctrlKey)return;
+  for(;i<items.length;i++)if(items[i]===document.activeElement)break;
+  if(i===items.length)next=2;
+  else if(i===0&&(k===37||k===39)&&items[0].value)return;
+  else if(k===38)next=i>=2?(i>3?1:0):i;
+  else if(k===40)next=i<2?(i===0?2:5):i;
+  else next=Math.max(0,Math.min(items.length-1,i+(k===37?-1:1)));
+  e.preventDefault();items[next].focus();
+ });
+})();
+</script>
+</body></html>
