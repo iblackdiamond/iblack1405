@@ -23,11 +23,22 @@ a:hover,a:focus,input:focus,button:focus,button:hover{border-color:white;box-sha
 p{font-size:18px;color:#b1c6df;line-height:1.55;margin-top:30px}
 @media(max-width:850px){nav{flex-wrap:wrap;-webkit-flex-wrap:wrap}a{flex:1 0 40%;-webkit-flex:1 0 40%}h1{font-size:36px;margin-top:38px}body{font-size:18px}button{padding:10px}small{display:none}b{margin-bottom:10px}}
 @media(max-width:540px){form,nav{display:block}input,button{width:100%;margin:6px 0}main{width:90%}}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:24px}
+footer p{margin:12px 0}
+#theme{margin:6px 0;padding:13px 18px;font-size:18px;background:transparent;color:inherit}
+.classic{background:#030805 radial-gradient(ellipse at 75% 0,#073422,transparent 58%);color:#eaffef}
+.classic small,.classic b,.classic p,.classic #theme{color:#65ff96}
+.classic mark,.classic form button{background:#00ff41}
+.classic small,.classic b,.classic header,.classic #theme{font-family:"Courier New",monospace}
+.classic a,.classic input{background:#07160e;border-color:#20663a}
+.classic input::placeholder{color:#a7cbb2}
+.classic a:hover,.classic a:focus,.classic input:focus,.classic button:hover,.classic button:focus{border-color:white;box-shadow:0 0 0 4px #00ab55}
+@media(max-height:650px){main{padding:4vh 0}h1{margin:4vh 0;font-size:36px}nav,footer{margin-top:16px}a{padding:16px}b{margin-bottom:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><small>WEB / 01</small><mark></mark>iBlack WebKit</header>
+<header><small>BLACKDIAMOND</small><mark></mark>iBlack WebKit</header>
 <h1>Πού θέλεις να πας;</h1>
 <form action="https://duckduckgo.com/" method="get">
 <input name="q" type="search" aria-label="Αναζήτηση στο DuckDuckGo" placeholder="Αναζήτηση στο DuckDuckGo" required>
@@ -39,21 +50,50 @@ p{font-size:18px;color:#b1c6df;line-height:1.55;margin-top:30px}
 <a href="https://www.playstation.com/el-gr/"><b>PS</b>PlayStation</a>
 <a href="https://github.com/iblackdiamond/iblack1405"><b>&lt;/&gt;</b>GitHub</a>
 </nav>
-<p>Με τα βέλη επιλέγεις σύνδεσμο. Με το ✕ τον ανοίγεις.</p>
+<footer><p>Με τα βέλη επιλέγεις σύνδεσμο. Με το ✕ τον ανοίγεις.</p>
+<button type="button" id="theme" hidden aria-pressed="false">Πράσινο θέμα</button></footer>
 </main>
 <script>
 (function(){
+ var theme=document.getElementById('theme');
+ function applyTheme(active){
+  document.body.className=active?'classic':'';
+  theme.setAttribute('aria-pressed',String(active));
+  theme.textContent=active?'✓ Πράσινο θέμα':'Πράσινο θέμα';
+ }
+ theme.hidden=false;
+ try{applyTheme(localStorage.getItem('iblack.green')==='1');}catch(err){applyTheme(false);}
+ theme.onclick=function(){
+  var active=document.body.className!=='classic';
+  applyTheme(active);
+  try{localStorage.setItem('iblack.green',active?'1':'0');}catch(err){}
+ };
+
  var items=document.querySelectorAll('input,button,a');
+ function center(element){
+  var box=element.getBoundingClientRect();
+  return [(box.left+box.right)/2,(box.top+box.bottom)/2];
+ }
  document.addEventListener('keydown',function(e){
-  var k=e.keyCode,i=0,next;
-  if(k<37||k>40||e.altKey||e.ctrlKey)return;
-  for(;i<items.length;i++)if(items[i]===document.activeElement)break;
-  if(i===items.length)next=2;
-  else if(i===0&&(k===37||k===39)&&items[0].value)return;
-  else if(k===38)next=i>=2?(i>3?1:0):i;
-  else if(k===40)next=i<2?(i===0?2:5):i;
-  else next=Math.max(0,Math.min(items.length-1,i+(k===37?-1:1)));
-  e.preventDefault();items[next].focus();
+  var k=e.keyCode,current=document.activeElement;
+  if(k<37||k>40||e.altKey||e.ctrlKey||e.metaKey)return;
+  var axis=(k===37||k===39)?0:1;
+  if(current===items[0]&&axis===0&&current.value)return;
+  if(current===document.body){
+   items[2].focus();
+   e.preventDefault();
+   return;
+  }
+  var origin=center(current),best=Infinity,next=null;
+  for(var i=0;i<items.length;i++){
+   var point=center(items[i]);
+   var distance=(point[axis]-origin[axis])*(k<39?-1:1);
+   if(distance<5)continue;
+   var offset=Math.abs(point[1-axis]-origin[1-axis]);
+   var score=distance+offset*2;
+   if(score<best){best=score;next=items[i];}
+  }
+  if(next){e.preventDefault();next.focus();}
  });
 })();
 </script>

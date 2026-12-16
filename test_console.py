@@ -48,7 +48,13 @@ class ConsolePage(unittest.TestCase):
                   e.initEvent('keydown',true,true);
                   e.keyCode=39;
                   document.dispatchEvent(e);
-                  return document.activeElement===a[1] &&
+                  if(document.activeElement!==a[1])return false;
+                  var theme=document.getElementById("theme");
+                  var initial=theme.getAttribute("aria-pressed");
+                  theme.click();
+                  if(theme.getAttribute("aria-pressed")===initial)return false;
+                  theme.click();
+                  return theme.getAttribute("aria-pressed")===initial &&
                     document.documentElement.scrollWidth<=window.innerWidth;
                 })()
                 """, -1, None, None, None, done, None)
