@@ -2,95 +2,183 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iBlack WebKit · Αρχική</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACKDIAMOND · iBlack WebKit</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1c;color:#f5f8ff;font:22px Arial,sans-serif;background:radial-gradient(ellipse at 85% 0,#173557,transparent 58%),#080e1c}
-main{width:84%;max-width:1120px;margin:auto;padding:6vh 0;min-height:100vh}
-header{font-weight:bold;font-size:26px;line-height:42px}
-mark{display:inline-block;width:25px;height:25px;background:#67e7d4;transform:rotate(45deg);border:6px double #0c2532;margin:0 16px 0 6px}
-small{float:right;color:#9eb8d4;font-size:15px;letter-spacing:3px}
-h1{font-size:52px;margin:9vh 0 26px;letter-spacing:-1px}
-form,nav{display:-webkit-flex;display:flex}
-input,button,a{font:inherit;border:2px solid #354763;color:inherit;border-radius:14px;background:#132037;outline:none}
-input{width:60%;flex:1;-webkit-flex:1;min-width:0;padding:20px}
-button{background:#68e4d2;color:#041827;font-weight:bold;padding:16px 30px;margin-left:14px;cursor:pointer}
-nav{margin:32px -8px 0}
-a{flex:1;-webkit-flex:1;display:block;padding:23px;margin:8px;text-decoration:none}
-b{display:block;color:#78e8d8;margin-bottom:26px;font-size:30px}
-a:hover,a:focus,input:focus,button:focus,button:hover{border-color:white;box-shadow:0 0 0 4px #3983dd}
-p{font-size:18px;color:#b1c6df;line-height:1.55;margin-top:30px}
-@media(max-width:850px){nav{flex-wrap:wrap;-webkit-flex-wrap:wrap}a{flex:1 0 40%;-webkit-flex:1 0 40%}h1{font-size:36px;margin-top:38px}body{font-size:18px}button{padding:10px}small{display:none}b{margin-bottom:10px}}
-@media(max-width:540px){form,nav{display:block}input,button{width:100%;margin:6px 0}main{width:90%}}
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:24px}
-footer p{margin:12px 0}
-#theme{margin:6px 0;padding:13px 18px;font-size:18px;background:transparent;color:inherit}
-.classic{background:#030805 radial-gradient(ellipse at 75% 0,#073422,transparent 58%);color:#eaffef}
-.classic small,.classic b,.classic p,.classic #theme{color:#65ff96}
-.classic mark,.classic form button{background:#00ff41}
-.classic small,.classic b,.classic header,.classic #theme{font-family:"Courier New",monospace}
-.classic a,.classic input{background:#07160e;border-color:#20663a}
-.classic input::placeholder{color:#a7cbb2}
-.classic a:hover,.classic a:focus,.classic input:focus,.classic button:hover,.classic button:focus{border-color:white;box-shadow:0 0 0 4px #00ab55}
-@media(max-height:650px){main{padding:4vh 0}h1{margin:4vh 0;font-size:36px}nav,footer{margin-top:16px}a{padding:16px}b{margin-bottom:10px}}
+[hidden]{display:none!important}
+body{margin:0;background:#030705;color:#edfff3;font:20px Arial,sans-serif;--accent:#51ff88;--panel:#091810;--line:#245339;--glow:#0d3520}
+body.blue{--accent:#71e6db;--panel:#101d33;--line:#324968;--glow:#153253;background:#070e1c}
+main{width:88%;max-width:1140px;margin:auto;padding:9vh 0 7vh;position:relative}
+body:before{content:"";position:fixed;inset:0;top:0;bottom:0;left:0;right:0;background:linear-gradient(90deg,transparent 97%,#ffffff06 97%),linear-gradient(transparent 97%,#ffffff06 97%),radial-gradient(ellipse at 30% 0,var(--glow),transparent 65%);background-size:46px 46px,46px 46px,100% 100%;pointer-events:none}
+.corner{position:fixed;width:38px;height:38px;border:solid #d94747;pointer-events:none}
+.tl{left:3%;top:4%;border-width:2px 0 0 2px}.tr{right:3%;top:4%;border-width:2px 2px 0 0}
+.bl{left:3%;bottom:4%;border-width:0 0 2px 2px}.br{right:3%;bottom:4%;border-width:0 2px 2px 0}
+header,form,nav,.row,.brand,.card,.slot{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{margin-bottom:6vh}
+svg{color:var(--accent);width:92px;height:82px;margin-right:20px}
+h1,time,b,small{font-family:"Courier New",monospace}
+h1{font-size:46px;letter-spacing:2px;margin:0}
+small{font-size:16px;letter-spacing:3px;color:var(--accent)}
+.clock{text-align:right}time{font-size:36px;font-weight:bold;color:var(--accent)}
+#date{margin-top:4px;font-size:17px}
+input,button,a{font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;min-width:0;padding:14px 19px}
+input{flex:1;width:55%;padding:19px}
+input::placeholder{color:#bacac6}
+button,a{cursor:pointer;text-decoration:none}
+button{color:var(--accent);font-weight:bold;font-size:18px}
+.primary{padding:19px 30px;background:var(--accent);color:#061411;border-color:transparent;margin-left:12px;font-size:20px}
+nav{margin:24px -7px}
+.card{margin:0 7px;flex:1;align-items:flex-start;flex-direction:column;font-weight:bold;padding:19px;position:relative}
+.card:after{content:"↗";position:absolute;right:18px;top:16px;color:var(--accent)}
+b{font-size:32px;color:var(--accent);margin-bottom:18px}
+section{border-top:1px solid var(--line);padding-top:18px}
+h2{font-size:22px;margin:0}
+#list{display:flex;flex-wrap:wrap;margin:0 -6px}
+.slot{margin:12px 6px 0;max-width:100%}
+.slot a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:330px}
+.slot button{margin-left:4px}
+#editor{flex-wrap:wrap;margin:12px 0}
+#editor input{margin:6px 6px 6px 0;min-width:180px;padding:13px}
+#editor button{margin:6px 4px 6px 0}
+footer{margin-top:20px;color:#c1d0ca;font-size:17px}
+:focus,a:hover,button:hover{outline:3px solid white;outline-offset:2px;box-shadow:0 0 18px var(--glow)}
+#status{color:var(--accent);font-size:18px}
+@media(max-height:760px){header{margin-bottom:4vh}nav{margin-top:18px;margin-bottom:18px}b{margin-bottom:10px}.card{padding:14px}}
+@media(max-width:900px){h1{font-size:29px}svg{width:60px;margin-right:10px}nav{flex-wrap:wrap}.card{flex:1 0 40%;margin:5px 7px}time{font-size:26px}.corner{display:none}}
+@media(max-width:620px){main{padding-top:32px}header,.row,#search{display:block}.clock{text-align:left;margin-top:12px}#date{display:inline;margin-left:12px}h1{font-size:6vw;letter-spacing:0}small{font-size:13px}#search input,.primary{width:100%;margin:6px 0}.card{font-size:16px}button{margin-top:10px}.slot button{margin-top:0}footer{line-height:1.55}}
 </style>
 </head>
 <body>
+<div aria-hidden="true"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
 <main>
-<header><small>BLACKDIAMOND</small><mark></mark>iBlack WebKit</header>
-<h1>Πού θέλεις να πας;</h1>
-<form action="https://duckduckgo.com/" method="get">
+<header>
+<div class="brand">
+<svg viewBox="0 0 100 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+<path d="M3 28L22 5H78L97 28L50 80Z" fill="currentColor" fill-opacity=".09"/>
+<path d="M3 28H97M22 5L30 28L50 80L70 28L78 5M30 28L50 5L70 28"/>
+</svg>
+<div><h1>BLACKDIAMOND</h1><small>iBlack WebKit</small></div>
+</div>
+<div class="clock"><time id="clock"></time><div id="date"></div></div>
+</header>
+<form id="search" action="https://duckduckgo.com/" method="get">
 <input name="q" type="search" aria-label="Αναζήτηση στο DuckDuckGo" placeholder="Αναζήτηση στο DuckDuckGo" required>
-<button type="submit">Αναζήτηση</button>
+<button class="primary" type="submit">Αναζήτηση</button>
 </form>
 <nav aria-label="Συντομεύσεις">
-<a href="https://el.wikipedia.org/"><b>W</b>Βικιπαίδεια</a>
-<a href="https://www.google.gr/"><b>G</b>Google</a>
-<a href="https://www.playstation.com/el-gr/"><b>PS</b>PlayStation</a>
-<a href="https://github.com/iblackdiamond/iblack1405"><b>&lt;/&gt;</b>GitHub</a>
+<a class="card" href="https://el.wikipedia.org/"><b>W</b>Βικιπαίδεια</a>
+<a class="card" href="https://www.google.gr/"><b>G</b>Google</a>
+<a class="card" href="https://www.playstation.com/el-gr/"><b>PS</b>PlayStation</a>
+<a class="card" href="https://github.com/iblackdiamond/iblack1405"><b>&lt;/&gt;</b>GitHub</a>
 </nav>
-<footer><p>Με τα βέλη επιλέγεις σύνδεσμο. Με το ✕ τον ανοίγεις.</p>
-<button type="button" id="theme" hidden aria-pressed="false">Πράσινο θέμα</button></footer>
+<section id="favorites" hidden>
+<div class="row"><h2>Αγαπημένα</h2><button id="add" aria-expanded="false" aria-controls="editor">＋ Προσθήκη</button></div>
+<form id="editor" hidden>
+<input id="label" placeholder="Όνομα" aria-label="Όνομα" maxlength="32">
+<input id="site" placeholder="π.χ. example.org" aria-label="Διεύθυνση ιστοσελίδας" required maxlength="2048">
+<button type="submit">Αποθήκευση</button><button type="button" id="cancel">Άκυρο</button>
+</form>
+<div id="list"></div>
+<div id="status" role="status"></div>
+</section>
+<footer class="row"><span>Βέλη για μετακίνηση · ✕ για επιλογή</span>
+<button type="button" id="theme" hidden aria-pressed="true">Πράσινο θέμα</button></footer>
 </main>
 <script>
 (function(){
- var theme=document.getElementById('theme');
- function applyTheme(active){
-  document.body.className=active?'classic':'';
-  theme.setAttribute('aria-pressed',String(active));
-  theme.textContent=active?'✓ Πράσινο θέμα':'Πράσινο θέμα';
+ function id(s){return document.getElementById(s);}
+ function pad(n){return n<10?'0'+n:String(n);}
+ function tick(){
+  var d=new Date();
+  id('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+  id('date').textContent=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'][d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();
+ }
+ tick();setInterval(tick,10000);
+ var theme=id('theme'),editor=id('editor'),add=id('add'),list=id('list'),status=id('status'),saved=[];
+ function apply(green){
+  document.body.className=green?'':'blue';
+  theme.setAttribute('aria-pressed',String(green));
+  theme.textContent=green?'✓ Πράσινο θέμα':'Πράσινο θέμα';
  }
  theme.hidden=false;
- try{applyTheme(localStorage.getItem('iblack.green')==='1');}catch(err){applyTheme(false);}
+ try{apply(localStorage.getItem('iblack.green')!=='0');}catch(e){apply(true);}
  theme.onclick=function(){
-  var active=document.body.className!=='classic';
-  applyTheme(active);
-  try{localStorage.setItem('iblack.green',active?'1':'0');}catch(err){}
+  apply(document.body.className==='blue');
+  try{localStorage.setItem('iblack.green',document.body.className?'0':'1');}catch(e){}
  };
-
- var items=document.querySelectorAll('input,button,a');
- function center(element){
-  var box=element.getBoundingClientRect();
+ function address(text){
+  text=text.trim();
+  if(!text||/[\s\\]/.test(text))return '';
+  if(!/^https?:\/\//i.test(text)){
+   if(/^[a-z][a-z0-9+.-]*:/i.test(text)&&!/^[-a-z0-9.]+:\d+(\/|$)/i.test(text))return '';
+   text='https://'+text;
+  }
+  var a=document.createElement('a');a.href=text;
+  if(!/^https?:$/.test(a.protocol)||!a.hostname||a.username||a.password||a.hostname.indexOf('.')<1)return '';
+  return a.href;
+ }
+ function persist(){
+  try{localStorage.setItem('iblack.links',JSON.stringify(saved));status.textContent='';}
+  catch(e){status.textContent='Η αλλαγή ισχύει μόνο μέχρι να κλείσεις ή να ανανεώσεις τη σελίδα.';}
+ }
+ function render(){
+  list.textContent='';
+  saved.forEach(function(entry,i){
+   var slot=document.createElement('div'),link=document.createElement('a'),remove=document.createElement('button');
+   slot.className='slot';link.href=entry.url;link.textContent=entry.name;
+   remove.textContent='×';remove.setAttribute('aria-label','Διαγραφή '+entry.name);
+   remove.onclick=function(){
+    if(!window.confirm('Να διαγραφεί το «'+entry.name+'»;'))return;
+    saved.splice(i,1);persist();render();add.focus();
+   };
+   slot.appendChild(link);slot.appendChild(remove);list.appendChild(slot);
+  });
+ }
+ try{
+  JSON.parse(localStorage.getItem('iblack.links')||'[]').forEach(function(item){
+   if(item&&typeof item.name==='string'&&typeof item.url==='string'&&address(item.url)===item.url)saved.push(item);
+  });
+ }catch(e){}
+ render();id('favorites').hidden=false;
+ function edit(open){
+  editor.hidden=!open;add.setAttribute('aria-expanded',String(open));
+  if(open)id('label').focus();else{editor.reset();add.focus();}
+ }
+ add.onclick=function(){status.textContent='';edit(editor.hidden);};
+ id('cancel').onclick=function(){edit(false);};
+ editor.onsubmit=function(e){
+  e.preventDefault();
+  var url=address(id('site').value);
+  if(!url){status.textContent='Δώσε διεύθυνση όπως example.org ή https://example.org.';id('site').focus();return;}
+  var a=document.createElement('a');a.href=url;
+  var entry={name:id('label').value.trim()||a.hostname,url:url};
+  var index=saved.length;
+  for(var i=0;i<saved.length;i++)if(saved[i].url===url){index=i;break;}
+  saved[index]=entry;persist();render();edit(false);list.children[index].firstChild.focus();
+ };
+ function center(el){
+  var box=el.getBoundingClientRect();
   return [(box.left+box.right)/2,(box.top+box.bottom)/2];
  }
  document.addEventListener('keydown',function(e){
   var k=e.keyCode,current=document.activeElement;
+  if(k===27&&!editor.hidden){edit(false);e.preventDefault();return;}
   if(k<37||k>40||e.altKey||e.ctrlKey||e.metaKey)return;
   var axis=(k===37||k===39)?0:1;
-  if(current===items[0]&&axis===0&&current.value)return;
-  if(current===document.body){
-   items[2].focus();
-   e.preventDefault();
-   return;
+  if(current.tagName==='INPUT'&&axis===0&&current.value){
+   if(current.selectionStart!==current.selectionEnd)return;
+   if(k===37&&current.selectionStart>0)return;
+   if(k===39&&current.selectionEnd<current.value.length)return;
   }
-  var origin=center(current),best=Infinity,next=null;
+  if(current===document.body){document.querySelector('nav a').focus();e.preventDefault();return;}
+  var items=document.querySelectorAll('input,button,a'),origin=center(current),best=Infinity,next=null;
   for(var i=0;i<items.length;i++){
-   var point=center(items[i]);
-   var distance=(point[axis]-origin[axis])*(k<39?-1:1);
-   if(distance<5)continue;
-   var offset=Math.abs(point[1-axis]-origin[1-axis]);
-   var score=distance+offset*2;
+   if(!items[i].offsetWidth)continue;
+   var point=center(items[i]),distance=(point[axis]-origin[axis])*(k<39?-1:1);
+   if(distance<8)continue;
+   var score=distance+Math.abs(point[1-axis]-origin[1-axis])*1.5;
    if(score<best){best=score;next=items[i];}
   }
   if(next){e.preventDefault();next.focus();}

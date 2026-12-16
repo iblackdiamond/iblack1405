@@ -54,6 +54,22 @@ class ConsolePage(unittest.TestCase):
                   theme.click();
                   if(theme.getAttribute("aria-pressed")===initial)return false;
                   theme.click();
+                  function byId(id){return document.getElementById(id);}
+                  if(!byId('clock').textContent || !byId('date').textContent)return false;
+                  if(document.querySelector('header').getBoundingClientRect().top<40)return false;
+                  byId('add').click();
+                  byId('site').value='example.org';
+                  byId('editor').querySelector('button').click();
+                  var fav=byId('list').querySelector('a');
+                  if(!fav || fav.href!=='https://example.org/')return false;
+                  byId('add').click();
+                  byId('site').value='https://example.org/';
+                  byId('label').value='Example';
+                  byId('editor').querySelector('button').click();
+                  if(byId('list').children.length!==1 || byId('list').querySelector('a').textContent!=='Example')return false;
+                  window.confirm=function(){return true;};
+                  byId('list').querySelector('button').click();
+                  if(byId('list').children.length)return false;
                   return theme.getAttribute("aria-pressed")===initial &&
                     document.documentElement.scrollWidth<=window.innerWidth;
                 })()
