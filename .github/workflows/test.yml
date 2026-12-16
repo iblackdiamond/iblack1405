@@ -6,7 +6,7 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb xauth
       - run: /usr/bin/python3 -m unittest -v
       - run: xvfb-run -a /usr/bin/python3 browser.py --smoke
